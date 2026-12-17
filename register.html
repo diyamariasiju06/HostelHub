@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HostelHub - Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #21105e, #5435a5, #9b72db);
+        }
+
+        .container {
+            width: 950px;
+            min-height: 620px;
+            display: flex;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .left {
+            width: 43%;
+            padding: 50px 35px;
+            color: white;
+            background: linear-gradient(145deg, #392078, #7751c8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .left h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .left p {
+            line-height: 1.8;
+            color: #e4dcff;
+        }
+
+        .emoji {
+            font-size: 70px;
+            margin-top: 35px;
+        }
+
+        .right {
+            width: 57%;
+            padding: 40px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right h2 {
+            font-size: 30px;
+            color: #30205e;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #7952c9;
+            box-shadow: 0 0 5px #c8b5f0;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #5130a0, #9264db);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px #c8b5f0;
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+        }
+
+        a {
+            color: #7046bd;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left, .right {
+                width: 100%;
+            }
+
+            .left {
+                padding: 30px;
+            }
+
+            .left h1 {
+                font-size: 28px;
+            }
+
+            .emoji {
+                display: none;
+            }
+
+            .right {
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="logo">🏠 HostelHub</div>
+
+        <h1>Your new home is just one step away!</h1>
+
+        <p>
+            Join HostelHub and explore affordable
+            hostels and PGs. Create your account
+            and make your accommodation search easier.
+        </p>
+
+        <div class="emoji">🔑 🏡</div>
+
+    </div>
+
+    <div class="right">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">Register to get started with HostelHub</p>
+
+        <form onsubmit="register(event)">
+
+            <label>Full Name</label>
+
+            <input type="text" id="name"
+                   placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+
+            <input type="tel" id="phone"
+                   placeholder="Enter your phone number"
+                   pattern="[0-9]{10}" required>
+
+            <label>Password</label>
+
+            <input type="password" id="password"
+                   placeholder="Create a password"
+                   minlength="6" required>
+
+            <label>Confirm Password</label>
+
+            <input type="password" id="confirmPassword"
+                   placeholder="Confirm your password"
+                   minlength="6" required>
+
+            <button type="submit">Create Account →</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div class="bottom">
+            Already have an account?
+            <a href="login.html">Login</a>
+            <br><br>
+            <a href="index.html">← Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function register(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim().toLowerCase();
+        let phone = document.getElementById("phone").value;
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+
+        let message = document.getElementById("message");
+
+        if (password != confirmPassword) {
+
+            message.style.color = "red";
+            message.innerText = "Passwords do not match!";
+
+            return;
+
+        }
+
+        let existingUser = localStorage.getItem("hostelHubUser_" + email);
+
+        if (existingUser != null) {
+
+            message.style.color = "red";
+            message.innerText = "This email is already registered!";
+
+            return;
+
+        }
+
+        let user = {
+
+            name: name,
+            email: email,
+            phone: phone,
+            password: password
+
+        };
+
+        localStorage.setItem(
+            "hostelHubUser_" + email,
+            JSON.stringify(user)
+        );
+
+        message.style.color = "green";
+        message.innerText = "Registration successful! Redirecting to login...";
+
+        setTimeout(function() {
+
+            window.location.href = "login.html";
+
+        }, 1500);
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HostelHub - Find Your Perfect Stay</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #faf9ff;
+            color: #29233d;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #6941b5;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #39334c;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #7952c9;
+        }
+
+        .nav-button {
+            background: #7046bd;
+            color: white !important;
+            padding: 11px 20px;
+            border-radius: 8px;
+        }
+
+        .hero {
+            min-height: 570px;
+            padding: 90px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(35,20,75,0.92), rgba(67,43,115,0.68)),
+                url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 10px 17px;
+            background: rgba(255,255,255,0.17);
+            border-radius: 30px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #eee8ff;
+            margin-bottom: 30px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 15px 28px;
+            background: white;
+            color: #6742ae;
+            border-radius: 9px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .hero-button:hover {
+            background: #eee7ff;
+        }
+
+        .search-section {
+            width: 84%;
+            margin: -40px auto 65px;
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(70,45,120,0.13);
+            position: relative;
+        }
+
+        .search-section h2 {
+            margin-bottom: 20px;
+            color: #37245d;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            padding: 15px 25px;
+            background: #7046bd;
+            border: none;
+            color: white;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 35px 8% 65px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            color: #342052;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .hostel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .hostel-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .hostel-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(70,45,120,0.15);
+        }
+
+        .hostel-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 22px;
+        }
+
+        .card-content h3 {
+            font-size: 21px;
+            color: #352052;
+            margin-bottom: 12px;
+        }
+
+        .location {
+            color: #777;
+            margin-bottom: 14px;
+        }
+
+        .facilities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .facilities span {
+            background: #f1ebff;
+            color: #7046bd;
+            padding: 7px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .price {
+            color: #7046bd;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .price small {
+            font-size: 13px;
+            color: #777;
+            font-weight: normal;
+        }
+
+        .contact-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            background: #7046bd;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .contact-btn:hover {
+            background: #53318e;
+        }
+
+        .features {
+            background: #f0eaff;
+            padding: 70px 8%;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .feature .icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .feature h3 {
+            color: #39235f;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        .about {
+            text-align: center;
+            padding: 75px 15%;
+            line-height: 1.8;
+        }
+
+        .about h2 {
+            font-size: 32px;
+            color: #39235f;
+            margin-bottom: 18px;
+        }
+
+        .about p {
+            color: #777;
+        }
+
+        footer {
+            background: #261746;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer p {
+            color: #d6c9ef;
+            margin-top: 10px;
+        }
+
+        .empty {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 40px;
+            color: #777;
+        }
+
+        @media(max-width: 850px) {
+            .hostel-grid, .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 13px;
+                flex-wrap: wrap;
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .hero {
+                min-height: 470px;
+                padding: 65px 7%;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .search-section {
+                width: 90%;
+                padding: 20px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .hostel-grid, .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+
+            .about {
+                padding: 55px 8%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">🏠 HostelHub</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#hostels">Explore</a>
+        <a href="#about">About</a>
+        <a href="login.html">Login</a>
+        <a href="register.html" class="nav-button">Register</a>
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">✨ Your comfort, our priority</div>
+
+        <h1>Find a place you'll love to call home.</h1>
+
+        <p>
+            Searching for an affordable hostel or PG near your college?
+            Discover comfortable stays, compare facilities and
+            find the perfect place for your student life.
+        </p>
+
+        <a href="#hostels" class="hero-button">
+            Explore Hostels →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+
+<div class="search-section">
+
+    <h2>Find your perfect stay 🔎</h2>
+
+    <div class="search-box">
+
+        <input type="text" id="location"
+               placeholder="Enter city or location">
+
+        <button onclick="searchHostels()">Search</button>
+
+    </div>
+
+</div>
+
+
+<!-- HOSTEL LISTINGS -->
+
+<section class="section" id="hostels">
+
+    <div class="section-heading">
+
+        <h2>Explore Popular Stays</h2>
+
+        <p>
+            Find comfortable and affordable accommodation
+            for your student journey.
+        </p>
+
+    </div>
+
+    <div class="hostel-grid" id="hostelList">
+
+        <!-- Hostel cards will appear here -->
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="section-heading">
+
+        <h2>Why Choose HostelHub?</h2>
+
+        <p>We make finding your next home easier.</p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <div class="icon">🏠</div>
+            <h3>Affordable Stays</h3>
+            <p>Explore budget-friendly hostels and PGs
+               that suit your needs.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">📍</div>
+            <h3>Convenient Locations</h3>
+            <p>Search accommodation by city or location
+               and find nearby options.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🔍</div>
+            <h3>Easy Discovery</h3>
+            <p>Compare available facilities and
+               explore different stays.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2>About HostelHub</h2>
+
+    <p>
+        HostelHub is a student-friendly accommodation discovery
+        platform designed to make hostel and PG searching easier.
+        Our goal is to help students discover affordable places,
+        explore facilities and find a comfortable place to stay
+        while pursuing their education.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🏠 HostelHub</h2>
+
+    <p>Find your space. Feel at home.</p>
+
+    <p>© 2026 HostelHub. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+    // Sample hostel information
+
+    let hostels = [
+
+        {
+            name: "Green Valley Hostel",
+            city: "Kochi",
+            price: 4500,
+            facilities: ["Wi-Fi", "Food", "Laundry"],
+            image: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=800&q=80"
+        },
+
+        {
+            name: "Sunrise PG",
+            city: "Kochi",
+            price: 6000,
+            facilities: ["Wi-Fi", "Laundry"],
+            image: "https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=800&q=80"
+        },
+
+        {
+            name: "Happy Homes Hostel",
+            city: "Calicut",
+            price: 4000,
+            facilities: ["Food", "Laundry"],
+            image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80"
+        }
+
+    ];
+
+
+    // Display hostel cards
+
+    function displayHostels(list) {
+
+        let hostelList = document.getElementById("hostelList");
+
+        hostelList.innerHTML = "";
+
+        if (list.length == 0) {
+            hostelList.innerHTML =
+                "<div class='empty'>No hostels found. Try another location.</div>";
+            return;
+        }
+
+        list.forEach(function(hostel) {
+
+            let facilities = "";
+
+            hostel.facilities.forEach(function(item) {
+                facilities += "<span>" + item + "</span>";
+            });
+
+            hostelList.innerHTML += `
+
+                <div class="hostel-card">
+
+                    <img src="${hostel.image}" alt="${hostel.name}">
+
+                    <div class="card-content">
+
+                        <h3>${hostel.name}</h3>
+
+                        <p class="location">📍 ${hostel.city}</p>
+
+                        <div class="facilities">
+                            ${facilities}
+                        </div>
+
+                        <div class="price">
+                            ₹${hostel.price}
+                            <small>/ month</small>
+                        </div>
+
+                        <button class="contact-btn"
+                            onclick="contactHostel('${hostel.name}')">
+                            Contact Manager
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    // Search by city or location
+
+    function searchHostels() {
+
+        let location = document.getElementById("location")
+            .value.toLowerCase().trim();
+
+        let result = hostels.filter(function(hostel) {
+
+            return hostel.city.toLowerCase().includes(location)
+                || hostel.name.toLowerCase().includes(location);
+
+        });
+
+        displayHostels(result);
+
+        document.getElementById("hostels").scrollIntoView();
+
+    }
+
+
+    // Contact manager
+
+    function contactHostel(name) {
+
+        alert("You selected " + name +
+              ". Manager contact details will be available soon!");
+
+    }
+
+
+    // Show all hostel listings initially
+
+    displayHostels(hostels);
+
+
+    // Show login user name if available
+
+    let currentUser = localStorage.getItem("hostelHubCurrentUser");
+
+    if (currentUser) {
+        let user = JSON.parse(currentUser);
+        let nav = document.querySelector(".nav-links");
+
+        nav.innerHTML = `
+            <a href="#home">Home</a>
+            <a href="#hostels">Explore</a>
+            <a href="#about">About</a>
+            <span style="color:#7046bd;font-weight:bold;">
+                Hi, ${user.name}
+            </span>
+            <a href="#" onclick="logout()" class="nav-button">Logout</a>
+        `;
+    }
+
+
+    // Logout
+
+    function logout() {
+
+        localStorage.removeItem("hostelHubCurrentUser");
+        window.location.reload();
+
+    }
+
+</script>
+
+</body>
+</html>

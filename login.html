@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HostelHub - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #21105e, #5435a5, #9b72db);
+        }
+
+        .container {
+            width: 900px;
+            min-height: 520px;
+            display: flex;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .left {
+            width: 50%;
+            padding: 55px 40px;
+            color: white;
+            background: linear-gradient(145deg, #392078, #7751c8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .left h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .left p {
+            line-height: 1.8;
+            color: #e4dcff;
+        }
+
+        .emoji {
+            font-size: 75px;
+            margin-top: 35px;
+        }
+
+        .right {
+            width: 50%;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right h2 {
+            font-size: 30px;
+            color: #30205e;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #7952c9;
+            box-shadow: 0 0 5px #c8b5f0;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #5130a0, #9264db);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px #c8b5f0;
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 25px;
+            color: #777;
+        }
+
+        a {
+            color: #7046bd;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .left, .right {
+                width: 100%;
+            }
+
+            .left {
+                padding: 35px;
+            }
+
+            .left h1 {
+                font-size: 28px;
+            }
+
+            .emoji {
+                display: none;
+            }
+
+            .right {
+                padding: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="logo">🏠 HostelHub</div>
+
+        <h1>Find your place. Feel at home.</h1>
+
+        <p>
+            Discover comfortable and affordable hostels
+            and PG accommodations near your college.
+            Your perfect stay starts here!
+        </p>
+
+        <div class="emoji">🏡 ✨</div>
+
+    </div>
+
+    <div class="right">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">Login to your HostelHub account</p>
+
+        <form onsubmit="login(event)">
+
+            <label>Email Address</label>
+
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+
+            <input type="password" id="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login →</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div class="bottom">
+            Don't have an account?
+            <a href="register.html">Register Now</a>
+            <br><br>
+            <a href="index.html">← Back to Home</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function login(event) {
+
+        event.preventDefault();
+
+        let email = document.getElementById("email").value.trim().toLowerCase();
+        let password = document.getElementById("password").value;
+
+        let user = localStorage.getItem("hostelHubUser_" + email);
+
+        let message = document.getElementById("message");
+
+        if (user == null) {
+
+            message.style.color = "red";
+            message.innerText = "Account not found. Please register first.";
+
+            return;
+
+        }
+
+        let userData = JSON.parse(user);
+
+        if (userData.password == password) {
+
+            localStorage.setItem(
+                "hostelHubCurrentUser",
+                JSON.stringify(userData)
+            );
+
+            message.style.color = "green";
+            message.innerText = "Login successful! Redirecting...";
+
+            setTimeout(function() {
+                window.location.href = "index.html";
+            }, 1000);
+
+        } else {
+
+            message.style.color = "red";
+            message.innerText = "Incorrect password. Try again.";
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
